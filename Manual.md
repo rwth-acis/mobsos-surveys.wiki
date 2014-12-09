@@ -31,15 +31,15 @@ Let's start with a simple scenario. Consider you have created the mobile app "Ac
 
 On successful survey creation you'll be directed to the dedicated page of your new survey (cf. screenshot below; TODO: add screenshot). You can now send the URL of this page to your end-users, such that they have the option to _participate_, ultimately submitting a response, and to check _responses_ after having submitted a response. You as the organizer of the survey can bookmark this page to check _responses_ or to edit the survey, e.g. prolong its lifetime.
 
-## Participating in a Survey
+### Participating in a Survey
 
-Let's assume you somehow get to know the URL of an existing survey. This can happen as result of one of these events:
+Let's assume you somehow get to the URL of an existing survey (e.g. <http://localhost:8080/mobsos-surveys/surveys/1>). This can happen as result of one of these events:
 * someone (e.g. survey organizer, automated agent) sends you an invitation mail including the URL as a link.
 * you reach the survey page by browsing the MobSOS Surveys frontend.
 
 To participate in the survey, follow these steps:
 
-1. Open the survey page URL in your browser (e.g. <http://localhost:8080/mobsos-surveys/surveys/1>)
+1. Open the survey page URL in your browser.
 2. Click the _Participate_ button. A questionnaire form will open.
 3. In the questionnaire form, respond to items page-by-page. Notice that some items might be marked as _required_.
 4. On the final _Submission_ page, press the 'Submit' button to submit your response.  
@@ -48,7 +48,7 @@ To participate in the survey, follow these steps:
 
 After successful response, you are immediately directed to the survey response page, where you can check the current result status of the survey.
 
-## Checking Survey Responses
+### Checking Survey Responses
 
 Given a survey URL, you can check responses by clicking the _Responses_ button. You can also reach responses by simply appending `/responses` to the survey URL. Any survey response page features the following options:
 
