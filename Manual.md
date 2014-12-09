@@ -113,7 +113,7 @@ curl -v -X GET http://localhost:8080/mobsos-surveys/surveys/2/responses?access_t
 ```
 The additional parameters `sepline` and `sep` allow to control the output of CSV data:
 * `sepline=<N>`: include a first line defining the separator (`1`) or not (`0`). Default is `0`.
-* `sep=<S>`: configure separator <S>. Default is `,`.
+* `sep=<S>`: configure separator. Default is `,`.
 
 #### Done! 
 
