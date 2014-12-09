@@ -46,11 +46,15 @@ To participate in the survey, follow these steps:
 
 #### Done!
 
-After successful response, you are immediately directed to the survey response page.
+After successful response, you are immediately directed to the survey response page, where you can check the current result status of the survey.
 
 ## Checking Survey Responses
 
-TODO: write tutorial
+Given a survey URL, you can check responses by clicking the _Responses_ button. You can also reach responses by simply appending `/responses` to the survey URL. Any survey response page features the following options:
+
+* immediately check results from the included response count (N=...), boxplot visualization bundling responses to all numeric scale items and a list of freetext responses to open items.
+* download the boxplot visualization as SVG file.
+* download the surveys response dataset as CSV file by clicking the _Download Dataset_ button. The downloaded file can be directly imported in statistics tools like Excel, SPSS, R for further analysis.
 
 ### Creating a Questionnaire
 
