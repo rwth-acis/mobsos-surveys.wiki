@@ -53,7 +53,7 @@ After successful response, you are immediately directed to the survey response p
 Given a survey URL, you can check responses by clicking the _Responses_ button. You can also reach responses by simply appending `/responses` to the survey URL. Any survey response page features the following options:
 
 * immediately check results from the included response count (N=...), boxplot visualization bundling responses to all numeric scale items and a list of freetext responses to open items.
-* download the boxplot visualization as SVG file.
+* download the boxplot visualization as SVG file by clicking the _Download Boxplot_.
 * download the surveys response dataset as CSV file by clicking the _Download Dataset_ button. The downloaded file can be directly imported in statistics tools like Excel, SPSS, R for further analysis.
 
 ### Creating a Questionnaire
