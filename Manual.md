@@ -68,7 +68,7 @@ Given a survey URL, you can check responses by clicking the _Responses_ button. 
 
 ### Creating a Questionnaire
 
-Consider the case that none of the questionnaires available in your MobSOS Surveys deployment matches your need for a survey you decide to conduct. In this case, you might consider _authoring_ your own custom questionnaire form and creating a new questionnaire featuring this form. In the current version, questionnaire forms are authored as XML files, compliant with the MobSOS Surveys XML Schema. Authoring such documents is admittedly not very convenient, but still easy. Detailed instructions are available on the page ((Authoring Questionnaire Forms)).
+Consider the case that none of the questionnaires available in your MobSOS Surveys deployment matches your need for a survey you decide to conduct. In this case, you might consider _authoring_ your own custom questionnaire form and creating a new questionnaire featuring this form. In the current version, questionnaire forms are authored as XML files, compliant with the [MobSOS Surveys XML Schema](https://github.com/rwth-acis/mobsos-survey/blob/master/doc/xml/mobsos-questionnaire.xsd). Authoring such documents is admittedly not very convenient, but still easy. Detailed instructions are available on the page ((Authoring Questionnaire Forms)). A Web-frontend for editing questionnaires is planned as more simple solution.
 
 Once you authored your questionnaire form XML file, follow these steps to register it as a new questionnaire in MobSOS Surveys:
 
@@ -77,7 +77,7 @@ Once you authored your questionnaire form XML file, follow these steps to regist
 3. Enter your survey details:
  1. Select a language for your questionnaire.
  2. Enter a name for your questionnaire. This name must be unique among all other questionnaires in the system.
- 3. Enter the name of the organization that offers the questionnaire.
+ 3. Enter the name of the organization contributing the questionnaire.
  4. Enter the URL of the organization's logo.
  5. Enter a description for your questionnaire.
  6. Choose the XML file containing your questionnaire form. MobSOS Surveys pre-validates the form file and displays a warning in case it's invalid.
@@ -89,7 +89,7 @@ After successful creation of your questionnaire, you are directed to the dedicat
 
 ## Using the MobSOS Surveys RESTful API
 
-In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Basically, every operation supported by the browser frontend is powered by the RESTful API. Thus, as a developer you can use MobSOS Surveys programatically within your own applications. Pretty neat, huh? 
+In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Basically, every operation supported by the browser frontend is powered by the RESTful API. Thus, as a developer you can use MobSOS Surveys programatically within your own applications. Pretty neat, huh? In this section, we will only explain some typical use cases to illustrate the main principle of using the MobSOS Surveys RESTful API. A full Swagger API description is available at <http://localhost:8080/mobsos-surveys/api-docs>. A full list of examples for curl commandlines is available [here](https://github.com/rwth-acis/mobsos-survey/blob/master/doc/curl/curl-tests.bat).
 
 ### Submit Survey Response from External Application
 Let's again consider a simple scenario. Assume you have developed an app called "AchSo!" and you want to have some very simple, yet effective feedback mechanism built into the app in the form of a _5-star rating_ and a _free-text comment_. Again, MobSOS Surveys ships with a _simple feedback questionnaire form_ for this purpose. However, you do not want to direct your end-users to the survey page in an external browser, but instead collect the feedback directly within your app and then transmit it to MobSOS Surveys programatically using its RESTful API. To achieve this, follow these steps:
@@ -124,4 +124,3 @@ uid;sid;cid;SFQ.OS;SFQ.C
 uid1;2;achso;5;"Love it!"
 anonymous1234;2;achso;1;"Crap!"
 ```
-
