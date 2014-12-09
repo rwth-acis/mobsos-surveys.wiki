@@ -89,7 +89,7 @@ After successful creation of your questionnaire, you are directed to the dedicat
 
 ## Using the MobSOS Surveys RESTful API
 
-In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Basically, every operation supported by the browser frontend is powered by the RESTful API. Thus, as a developer you can use MobSOS Surveys programatically within your own applications. Pretty neat, huh? In this section, we will only explain some typical use cases to illustrate the main principle of using the MobSOS Surveys RESTful API. A full Swagger API description is available at <http://localhost:8080/mobsos-surveys/api-docs>. A full list of examples for curl commandlines is available [here](https://github.com/rwth-acis/mobsos-survey/blob/master/doc/curl/curl-tests.bat).
+In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Basically, every operation supported by the browser frontend is powered by the RESTful API. Thus, as a developer you can use MobSOS Surveys programatically within your own applications. Pretty neat, huh? In this section, we will only explain some typical use cases to illustrate the main principle of using the MobSOS Surveys RESTful API. Links to full API reference documentation and examples are provided at the end of this section.
 
 ### Submit Survey Response from External Application
 Let's again consider a simple scenario. Assume you have developed an app called "AchSo!" and you want to have some very simple, yet effective feedback mechanism built into the app in the form of a _5-star rating_ and a _free-text comment_. Again, MobSOS Surveys ships with a _simple feedback questionnaire form_ for this purpose. However, you do not want to direct your end-users to the survey page in an external browser, but instead collect the feedback directly within your app and then transmit it to MobSOS Surveys programatically using its RESTful API. To achieve this, follow these steps:
@@ -124,3 +124,13 @@ uid;sid;cid;SFQ.OS;SFQ.C
 uid1;2;achso;5;"Love it!"
 anonymous1234;2;achso;1;"Crap!"
 ```
+
+### MobSOS Surveys API Reference
+
+MobSOS Surveys is documented with Swagger. Swagger Resource Listing and API Declarations for all resources are available at <http://localhost:8080/mobsos-surveys/api-docs/>. Open this URL in any Swagger UI instance to check API docs and to interactively try the API. Alternatively, you can check Swagger API docs here (select _MobSOS Surveys_ from dropdown): <https://api.learning-layers.eu/doc/> 
+
+A full list of example curl commandlines for all supported operations is available [here](https://github.com/rwth-acis/mobsos-survey/blob/master/doc/curl/curl-tests.bat). Please note that some of these commandlines are not stand-alone! The reason is that some operations require prior completion of other operations. For example, you must make sure that a specific survey exists and a questionnaire with a valid questionnaire form must be assigned to it, until you can submit a response to it.
+
+# Have Fun with MobSOS Surveys!
+
+In case you have any questions or suggestions, please send a pull request or contact me.
