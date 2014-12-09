@@ -91,14 +91,35 @@ After successful creation of your questionnaire, you are directed to the dedicat
 
 In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Basically, every operation supported by the browser frontend is powered by the RESTful API. Thus, as a developer you can use MobSOS Surveys programatically within your own applications. Pretty neat, huh? 
 
-Let's again consider a simple scenario. Assume you have developed an app called "AchSo!" and you want to have some very simple, yet effective feedback mechanism built into the app in the form of a _5-star rating_ and a _free-text comment_. Again, MobSOS Surveys ships with a _simple feedback questionnaire form_ for this purpose. However, you do not want to direct your end-users to the survey page in an external browser, but instead collect the feedback directly within your app and then transmit it to MobSOS Surveys programatically using its RESTful API. Do achieve this, follow these steps:
+### Submit Survey Response from External Application
+Let's again consider a simple scenario. Assume you have developed an app called "AchSo!" and you want to have some very simple, yet effective feedback mechanism built into the app in the form of a _5-star rating_ and a _free-text comment_. Again, MobSOS Surveys ships with a _simple feedback questionnaire form_ for this purpose. However, you do not want to direct your end-users to the survey page in an external browser, but instead collect the feedback directly within your app and then transmit it to MobSOS Surveys programatically using its RESTful API. To achieve this, follow these steps:
 
 1. Create a new survey (see tutorial above) and select the _Simple Feedback Questionnaire_ from the list of available questionnaires.
 2. Collect 5-star rating and comment data in your app.
-3. Let your app send an HTTP request of the following form:
+3. Check the page of the used questionnaire for an overview of the identifiers of items that can/must be included in a response. 
+4. Let your app send an HTTP request of the following form:
+ 1. Anonymous: `curl -v -X POST http://localhost:8080/mobsos-surveys/surveys/2/responses -H "Content-Type: application/json" -d " {\"SFQ.OS\":5,\"SFQ.C\":\"Love it!\"}"`
+ 2. Authenticated (including an OpenID Connect access token): `curl -v -X POST http://localhost:8080/mobsos-surveys/surveys/2/responses?access_token=<token> -H "Content-Type: application/json" -d "{\"SFQ.OS\":1,\"SFQ.C\":\"Crap!\"}"`
+
+#### Done!
+
+You can now check the survey response page, if responses from your app were successfully submitted. Alternatively, you can also request survey responses with the API.
+
+### Check Survey Responses from External Application
+
+Consider the case you want to programatically process the results of a survey in an external application. Given the URL of the survey under consideration, the external application simply need to send an HTTP request of the following form to receive survey response data in CSV format:
 ```
-TODO: add HTTP request
+curl -v -X GET http://localhost:8080/mobsos-surveys/surveys/2/responses?access_token=<token>&sepline=1&sep=; -H "Accept: text/csv"
+```
+The additional parameters sepline and sep allow to control the output of CSV data.
+
+#### Done! 
+
+A sample output for the above sample request could be the following:
+```
+sep=;
+uid;sid;cid;SFQ.OS;SFQ.C
+uid1;2;achso;5;"Love it!"
+anonymous1234;2;achso;1;"Crap!"
 ```
 
-
- 
