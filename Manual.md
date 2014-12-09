@@ -40,12 +40,16 @@ TODO: write tutorial
 
 ## Using the MobSOS Surveys RESTful API
 
-In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Let's again consider a simple scenario. Assume you have developed an app called "AchSo!" and you want to have some very simple, yet effective feedback mechanism built into the app in the form of a 5-star rating and a free-text comment. Again, MobSOS Surveys ships with a simple feedback questionnaire form for this purpose. However, you do not want to direct your end-users to an external browser, but instead collect the feedback directly within your app and then transmit it to MobSOS Surveys using its RESTful API.
+In this short tutorial we'll explain how to use the MobSOS Surveys RESTful API from other applications. Basically, every operation supported by the browser frontend is powered by the RESTful API. Thus, as a developer you can use MobSOS Surveys programatically within your own applications. Pretty neat, huh? 
+
+Let's again consider a simple scenario. Assume you have developed an app called "AchSo!" and you want to have some very simple, yet effective feedback mechanism built into the app in the form of a _5-star rating_ and a _free-text comment_. Again, MobSOS Surveys ships with a _simple feedback questionnaire_ form for this purpose. However, you do not want to direct your end-users to an external browser, but instead collect the feedback directly within your app and then transmit it to MobSOS Surveys programatically using its RESTful API.
   
 1. Create a new survey (see tutorial above) and select the _Simple Feedback Questionnaire_ from the list of available questionnaires.
-2. Collect 5-star rating and comment in your app.
+2. Collect 5-star rating and comment data in your app.
 3. Let your app send an HTTP request of the following form:
 ```
-
+TODO: add HTTP request
 ```
+
+
  
