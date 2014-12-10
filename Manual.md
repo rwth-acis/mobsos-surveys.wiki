@@ -68,7 +68,7 @@ Given a survey URL, you can check responses by clicking the _Responses_ button. 
 
 ### Creating a Questionnaire
 
-Consider the case that none of the questionnaires available in your MobSOS Surveys deployment matches your need for a survey you decide to conduct. In this case, you might consider _authoring_ your own custom questionnaire form and creating a new questionnaire featuring this form. In the current version, questionnaire forms are authored as XML files, compliant with the [MobSOS Surveys XML Schema](https://github.com/rwth-acis/mobsos-survey/blob/master/doc/xml/mobsos-questionnaire.xsd). Authoring such documents is admittedly not very convenient, but still easy. Detailed instructions are available on the page ((Authoring Questionnaire Forms)). A Web-frontend for editing questionnaires is planned as more simple solution.
+Consider the case that none of the questionnaires available in your MobSOS Surveys deployment matches your need for a survey you decide to conduct. In this case, you might consider _authoring_ your own custom questionnaire form and creating a new questionnaire featuring this form. In the current version, questionnaire forms are authored as XML files, compliant with the [MobSOS Surveys XML Schema](https://github.com/rwth-acis/mobsos-survey/blob/master/doc/xml/mobsos-questionnaire.xsd). Authoring such documents is admittedly not very convenient, but still easy. Detailed instructions are available on the page [Questionnaire Forms](Questionnaire_Forms). A Web-frontend for editing questionnaires is planned as more simple solution.
 
 Once you authored your questionnaire form XML file, follow these steps to register it as a new questionnaire in MobSOS Surveys:
 
