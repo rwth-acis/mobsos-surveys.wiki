@@ -8,7 +8,9 @@ A questionnaire form in MobSOS Surveys is basically a sequence of _pages_.
 
 Each page contains exactly one piece of information/item. Thereby, we take into account that questionnaire forms should be rendered on mobile devices with limited screen space. This limitation should already be considered during questionnaire form design.
 
-The following example could serve as a template for a questionnaire form. It contains one information page with general instructions. In the following, you as a questionnaire form author would now add more pages with actual items. All different possible page types are explained in detail in the following section.
+The following example could serve as a template for a questionnaire form. It contains one information page with general instructions. In the following, you as a questionnaire form author would now add more pages with actual items. All different possible page types are explained in detail in the following section. 
+
+You might recognize the special strings `{USER.NAME}` and `{SURVEY.RESOURCE}`. These are part of MobSOS Surveys' special adaptation feature, which is described at the end of this tutorial.
 
 ``` xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -20,8 +22,8 @@ The following example could serve as a template for a questionnaire form. It con
 
   <qu:Page name="Instructions" xsi:type="qu:InformationPageType">
     <qu:Instructions>
-      Dear participant! Please complete the following questionnaire. 
-      Completion takes about X minutes.
+      Dear {USER.NAME}! Please complete the following questionnaire on {SURVEY.RESOURCE}. 
+      Completion takes about 5 minutes.
     </qu:Instructions>
   </qu:Page>
 
@@ -107,6 +109,28 @@ Actually, this type of question page asks for one of two possible values, thus b
   <qu:Instructions>Do you own a smartphone?</qu:Instructions>
 </qu:Page>
 ```
+
+### Adaptation with Special Placeholders
+
+In the initial example, you might have recognized the special strings `{USER.NAME}` and `{SURVEY.RESOURCE}`. These are part of MobSOS Surveys' special adaptation feature to be described in this section.
+
+Consider the case that you want to use the same questionnaire form in a couple of different surveys, e.g. on different mobile applications. What you could do is to author a questionnaire form for each app, create a new questionnaire in MobSOS Surves, and then create a new survey using this questionnaire. Furthermore, you might want to adapt the questionnaire form to the user that completes it in the context of a survey. 
+
+If you want to _adapt_ your questionnaire to a given survey and user, MobSOS Surveys offers an adaptation concept using special _placeholders_ you can author into your questionnaire. If a questionnaire form is administered to an end user in the context of a survey, MobSOS Surveys will automagically replace these placeholders by actual values.
+
+The following placeholders are currently implemented:
+
+| Placeholder | Description |
+| --- | --- | --- |
+| `{USER.ID}` | ID of the user to whom the questionnaire form is administered (anonymous, if not authenticated). |
+dominik.renzel
+| `{SURVEY.NAME}` | Name of the survey in whose context the questionnaire form is administered. |
+| `{SURVEY.DESCRIPTION}` | Description of the survey in whose context the questionnaire form is administered. |
+| `{SURVEY.RESOURCE}` | The resource under consideration for the survey in whose context the questionnaire form is administered. |
+| `{SURVEY.ORGANIZATION}` | Organization conducting the survey in whose context the questionnaire form is administered. |
+| `{SURVEY.LOGO}` | URL to the logo of the organization conducting the survey in whose context the questionnaire form is administered. |
+| `{SURVEY.START}` | Start time of the survey in whose context the questionnaire form is administered. |
+| `{SURVEY.END}` | End time of the survey in whose context the questionnaire form is administered. |
 
 ### Syntax for Question Identifiers
 
