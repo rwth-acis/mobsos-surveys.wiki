@@ -110,7 +110,16 @@ Actually, this type of question page asks for one of two possible values, thus b
 </qu:Page>
 ```
 
-### Adaptation with Special Placeholders
+## Syntax for Question Identifiers
+
+The values for `qid` question identifier attributes only have one constraint: they must be unique within the same questionnaire. However, a certain practice has developed, which makes reading survey responses easier during analysis: 
+
+* Use a short character sequence as prefix (e.g. _MQ_ for "My Questionnaire" or _SUS_ for "System Usability Scale"), followed by a `.` and some suffix identifying the particular items. 
+* In the suffix, you can use numbers, or again short character sequences (e.g. _MQ.1_ for the first question item in "My Questionnaire". You can also use dots to sub-structure items belonging to the same concept. For example, you could use _MQ.US.1_ for the first item in a block of items on usability or even _MQ.US.LE.3_ for the third item in a block of questions on learnability, in turn being a sub-concept of usability.
+
+However, complicated structures might be an indicator of bad questionnaire form design. Keep your questionnaire form simple and flat in structure to not overburden your end-users!
+
+## Adaptation with Special Placeholders
 
 In the initial example, you might have recognized the special strings `{USER.NAME}` and `{SURVEY.RESOURCE}`. These are part of MobSOS Surveys' adaptation feature to be described in this section.
 
@@ -149,19 +158,9 @@ The following set of placeholders is currently implemented:
 
 More placeholders to follow. If you have any special needs, let me know.
 
-### Syntax for Question Identifiers
-
-The values for `qid` question identifier attributes only have one constraint: they must be unique within the same questionnaire. However, a certain practice has developed, which makes reading survey responses easier during analysis: 
-
-* Use a short character sequence as prefix (e.g. _MQ_ for "My Questionnaire" or _SUS_ for "System Usability Scale"), followed by a `.` and some suffix identifying the particular items. 
-* In the suffix, you can use numbers, or again short character sequences (e.g. _MQ.1_ for the first question item in "My Questionnaire". You can also use dots to sub-structure items belonging to the same concept. For example, you could use _MQ.US.1_ for the first item in a block of items on usability or even _MQ.US.LE.3_ for the third item in a block of questions on learnability, in turn being a sub-concept of usability.
-
-However, complicated structures might be an indicator of bad questionnaire form design. Keep your questionnaire form simple and flat in structure to not overburden your end-users!
-
 ### Full Questionnaire Form Examples
 
 A set of questionnaire form examples, using all concepts described on this page are available [here](https://github.com/rwth-acis/mobsos-survey/tree/master/doc/xml/questionnaires). Take a look at them and adapt to your own needs.
 
 ### ...and that's all, folks!
-
 
