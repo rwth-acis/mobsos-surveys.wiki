@@ -22,8 +22,8 @@ You might recognize the special strings `{USER.NAME}` and `{SURVEY.RESOURCE}`. T
 
   <qu:Page name="Instructions" xsi:type="qu:InformationPageType">
     <qu:Instructions>
-      Dear {USER.NAME}! Please complete the following questionnaire on {SURVEY.RESOURCE}. 
-      Completion takes about 5 minutes.
+      Dear {USER.NAME}! Please complete the following questionnaire on 
+      the quality of {SURVEY.RESOURCE}. Completion takes about 5 minutes.
     </qu:Instructions>
   </qu:Page>
 
