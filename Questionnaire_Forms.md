@@ -112,18 +112,33 @@ Actually, this type of question page asks for one of two possible values, thus b
 
 ### Adaptation with Special Placeholders
 
-In the initial example, you might have recognized the special strings `{USER.NAME}` and `{SURVEY.RESOURCE}`. These are part of MobSOS Surveys' special adaptation feature to be described in this section.
+In the initial example, you might have recognized the special strings `{USER.NAME}` and `{SURVEY.RESOURCE}`. These are part of MobSOS Surveys' adaptation feature to be described in this section.
 
-Consider the case that you want to use the same questionnaire form in a couple of different surveys, e.g. on different mobile applications. What you could do is to author a questionnaire form for each app, create a new questionnaire in MobSOS Surves, and then create a new survey using this questionnaire. Furthermore, you might want to adapt the questionnaire form to the user that completes it in the context of a survey. 
+Consider the case that you want to use the same questionnaire form in a couple of different surveys, e.g. on different mobile apps. What you could do is to author a questionnaire form for each app, create a new questionnaire in MobSOS Surveys for each app, and then create a new survey for each app using the respective questionnaire. However, it would be much easier to reuse the same questionnaire for multiple apps and surveys. Furthermore, you might want to adapt the questionnaire form to the user that completes it in the context of a survey. 
 
-If you want to _adapt_ your questionnaire to a given survey and user, MobSOS Surveys offers an adaptation concept using special _placeholders_ you can author into your questionnaire. If a questionnaire form is administered to an end user in the context of a survey, MobSOS Surveys will automagically replace these placeholders by actual values.
+If you want to adapt your questionnaire to a given survey and user, MobSOS Surveys offers an _adaptation_ concept using special _placeholders_ you can author into your questionnaire. If a questionnaire form is administered to an end user in the context of a survey, MobSOS Surveys will automagically replace these placeholders by actual values. 
 
-The following placeholders are currently implemented:
+So let's elaborate the initial example a bit with more placeholders:
+```
+<qu:Page name="Instructions" xsi:type="qu:InformationPageType">
+  <qu:Instructions>
+    Dear {USER.NAME}! {SURVEY.ORGANIZATION} invites you to complete the following questionnaire on {SURVEY.RESOURCE}. Completion takes about 5 minutes. The survey ends at {SURVEY.END}, so be quick... ;)
+    </qu:Instructions>
+  </qu:Page>
+```
+
+The output in an administered instance of the survey might show the following instructions:
+
+_"Dear Dominik! Learning Layers invites you to complete the following questionnaire on Ach So!. Completion takes about 5 minutes. The survey ends at 2014-12-14 15:30:00, so be quick... ;)"_
+
+The following set of placeholders is currently implemented:
 
 | Placeholder | Description |
 | --- | --- | --- |
-| `{USER.ID}` | ID of the user to whom the questionnaire form is administered (anonymous, if not authenticated). |
-dominik.renzel
+| `{USER.ID}` | ID of the user to whom the questionnaire form is administered (anonymous, if user is not authenticated). |
+| `{USER.NAME}` | Name of the user to whom the questionnaire form is administered. (anonymous, if user is not authenticated) |
+| `{USER.MAIL}` | Email address of the user to whom the questionnaire form is administered. (empty, if user is not authenticated)
+| --- | --- | --- |
 | `{SURVEY.NAME}` | Name of the survey in whose context the questionnaire form is administered. |
 | `{SURVEY.DESCRIPTION}` | Description of the survey in whose context the questionnaire form is administered. |
 | `{SURVEY.RESOURCE}` | The resource under consideration for the survey in whose context the questionnaire form is administered. |
@@ -131,6 +146,8 @@ dominik.renzel
 | `{SURVEY.LOGO}` | URL to the logo of the organization conducting the survey in whose context the questionnaire form is administered. |
 | `{SURVEY.START}` | Start time of the survey in whose context the questionnaire form is administered. |
 | `{SURVEY.END}` | End time of the survey in whose context the questionnaire form is administered. |
+
+More placeholders to follow. If you have any special needs, let me know.
 
 ### Syntax for Question Identifiers
 
@@ -141,7 +158,10 @@ The values for `qid` question identifier attributes only have one constraint: th
 
 However, complicated structures might be an indicator of bad questionnaire form design. Keep your questionnaire form simple and flat in structure to not overburden your end-users!
 
-### ...and that's all, folks!
+### Full Questionnaire Form Examples
 
+A set of questionnaire form examples, using all concepts described on this page are available [here](https://github.com/rwth-acis/mobsos-survey/tree/master/doc/xml/questionnaires). Take a look at them and adapt to your own needs.
+
+### ...and that's all, folks!
 
 
